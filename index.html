@@ -1,1 +1,82 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O RADAR</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e0a4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#1e0a4a;color:#fff;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top b{font-size:22px}
+.relogio{background:#000;padding:8px 12px;border-radius:8px;color:#00ff88;font-size:20px;font-weight:bold}
+#valor{width:100%;padding:14px;border-radius:12px;border:none;font-size:24px;text-align:center;margin-bottom:8px}
+.linha2{display:flex;gap:8px}
+.linha2 input{flex:1;padding:13px;border-radius:10px;border:none;font-size:18px;text-align:center;min-width:0}
+.linha2 button{flex:1;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:19px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px}
+.box{background:#2a0a5e;border-radius:12px;padding:8px;text-align:center}
+.box b{color:#ff5ec4;font-size:18px;display:block}
+.box span{font-size:12px}
+.hist{margin-top:10px}
+.item{display:flex;justify-content:space-between;background:#2a0a5e;padding:10px;border-radius:10px;margin-bottom:6px;font-weight:bold;font-size:16px}
+.item small{color:#00ff88}
+.btn-limpar{width:100%;background:#ef4444;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:bold;margin-top:8px}
+.btn-instalar{width:100%;background:#ff00ff;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top"><b>O RADAR</b><span class="relogio" id="relogio">00:00:00</span></div>
+<input id="valor" type="number" step="0.01" placeholder="Vela Ex: 5.14">
+<div class="linha2">
+<input id="hora" type="text" placeholder="Hora 19:37 (opcional)">
+<button onclick="salvar()">SALVAR</button>
+</div>
+<div class="grid">
+<div class="box"><b id="total">0</b><span>Rodadas</span></div>
+<div class="box"><b id="media">0x</b><span>Media</span></div>
+<div class="box"><b id="maior">0x</b><span>Maior</span></div>
+<div class="box"><b id="rosas">0</b><span>Rosas</span></div>
+</div>
+<div class="hist" id="lista"></div>
+<button class="btn-limpar" onclick="limpar()">LIMPAR</button>
+<button class="btn-instalar" id="btnInstalar" style="display:none" onclick="instalar()">INSTALAR APP</button>
+<script>
+let dados = JSON.parse(localStorage.getItem('radar6') || '[]');
+let deferredPrompt = null;
+function agora(){let d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');}
+function tick(){document.getElementById('relogio').innerText=agora();}
+setInterval(tick,1000);tick();
+function atualizar(){
+let vals=dados.map(function(x){return x.v});
+document.getElementById('total').innerText=dados.length;
+let med=dados.length?(vals.reduce(function(a,b){return a+b},0)/vals.length).toFixed(2):'0';
+document.getElementById('media').innerText=med+'x';
+document.getElementById('maior').innerText=(dados.length?Math.max.apply(null,vals):0)+'x';
+document.getElementById('rosas').innerText=vals.filter(function(v){return v>=10}).length;
+let html='';
+for(let i=dados.length-1;i>=0;i--){html+='<div class="item"><span>'+dados[i].v.toFixed(2)+'x</span><small>'+dados[i].h+'</small></div>';}
+if(!html) html='<p style="text-align:center">Nenhuma vela ainda</p>';
+document.getElementById('lista').innerHTML=html;
+}
+function salvar(){
+let v=parseFloat(document.getElementById('valor').value);
+if(!v){alert('Digite a vela!');return;}
+let h=document.getElementById('hora').value.trim();
+if(!h) h=agora();
+if(h.length==5) h=h+':00';
+dados.push({v:v,h:h});localStorage.setItem('radar6',JSON.stringify(dados));
+document.getElementById('valor').value='';document.getElementById('hora').value='';
+document.getElementById('valor').focus();atualizar();
+}
+function limpar(){if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar6');atualizar();}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('btnInstalar').style.display='block';});
+function instalar(){if(deferredPrompt){deferredPrompt.prompt();}}
+atualizar();
+</script>
+</body>
+</html>
