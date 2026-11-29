@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O RADAR - AVIATOR</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0018;color:#fff;padding:15px}
+h1{text-align:center;font-size:32px;background:linear-gradient(90deg,#a855f7,#3b82f6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#aaa;font-size:13px;margin-bottom:15px}
+.btn-game{display:block;text-align:center;background:linear-gradient(90deg,#a855f7,#ec4899);padding:16px;border-radius:15px;color:#fff;text-decoration:none;font-weight:bold;font-size:18px;margin:10px 0;box-shadow:0 0 20px #a855f7}
+.card{background:#160033;border:1px solid #a855f7;border-radius:15px;padding:15px;margin:10px 0}
+input{width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:18px;text-align:center}
+.btn-add{width:100%;padding:13px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{background:#22004a;padding:12px;border-radius:12px;text-align:center}
+.stat b{font-size:20px;color:#f472b6;display:block}
+table{width:100%;margin-top:10px;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;text-align:center;border-bottom:1px solid #333}
+.rosa{color:#ec4899;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🎯 O RADAR</h1>
+<p class="sub">AVIATOR • HISTÓRICO • ESTATÍSTICAS</p>
+<a class="btn-game" href="https://pingol.io/game/launch/6819212?mode=semiFullScreen&gameType=SLOT" target="_blank">🚀 ABRIR JOGO AVIATOR</a>
+<div class="card">
+<h3>➕ Registrar Rodada</h3>
+<input id="mult" type="number" step="0.01" placeholder="Ex: 2.45">
+<button class="btn-add" onclick="add()">SALVAR RODADA</button>
+<div class="stats">
+<div class="stat"><b id="total">0</b>Rodadas</div>
+<div class="stat"><b id="media">0x</b>Média</div>
+<div class="stat"><b id="maior">0x</b>Maior</div>
+<div class="stat"><b id="rosas">0</b>Rosas 10x+</div>
+</div>
+<canvas id="grafico" style="margin-top:15px"></canvas>
+</div>
+<div class="card">
+<h3>📜 Histórico</h3>
+<table><thead><tr><th>Hora</th><th>Multiplicador</th></tr></thead><tbody id="lista"></tbody></table>
+<button onclick="limpar()" style="width:100%;margin-top:10px;padding:10px;background:#ef4444;border:none;color:#fff;border-radius:10px">Limpar Histórico</button>
+</div>
+<script>
+let dados = JSON.parse(localStorage.getItem('radar')||'[]');
+let chart;
+function render(){
+  let tbody=document.getElementById('lista');
+  tbody.innerHTML='';
+  dados.slice().reverse().forEach(d=>{
+    tbody.innerHTML+='<tr><td>'+d.hora+'</td><td class="'+(d.v>=10?'rosa':'')+'">'+d.v.toFixed(2)+'x</td></tr>';
+  });
+  document.getElementById('total').innerText=dados.length;
+  let media=dados.length? (dados.reduce((a,b)=>a+b.v,0)/dados.length).toFixed(2):0;
+  document.getElementById('media').innerText=media+'x';
+  document.getElementById('maior').innerText=dados.length? Math.max(...dados.map(d=>d.v)).toFixed(2)+'x':'0x';
+  document.getElementById('rosas').innerText=dados.filter(d=>d.v>=10).length;
+  if(chart) chart.destroy();
+  chart=new Chart(document.getElementById('grafico'),{type:'line',data:{labels:dados.map((d,i)=>i+1),datasets:[{data:dados.map(d=>d.v),borderColor:'#ec4899',backgroundColor:'rgba(236,72,153,0.2)',fill:true,tension:0.4}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{color:'#fff'}},x:{ticks:{color:'#fff'}}}}});
+}
+function add(){
+  let v=parseFloat(document.getElementById('mult').value);
+  if(!v) return alert('Digite o multiplicador');
+  let hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  dados.push({v,hora});
+  localStorage.setItem('radar',JSON.stringify(dados));
+  document.getElementById('mult').value='';
+  render();
+}
+function limpar(){ if(confirm('Limpar tudo?')){ dados=[]; localStorage.removeItem('radar'); render(); } }
+render();
+</script>
+</body>
+</html>
