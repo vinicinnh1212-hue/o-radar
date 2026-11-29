@@ -3,37 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O RADAR - Aviator</title>
+<title>O RADAR</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;overflow:hidden}
+body{background:#000;color:#fff}
 .jogo{width:100%;height:100vh;border:none;display:block}
 .radar{position:fixed;left:0;right:0;bottom:0;background:#1e0a4a;border-top:3px solid #ff00ff;border-radius:16px 16px 0 0;padding:10px;z-index:99}
-.radar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.radar-top b{font-size:19px}
-.btn-tampar{background:#ff00ff;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-weight:bold}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.top b{font-size:19px}
+.btn-tampar{background:#ff00ff;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:bold}
 .linha{display:flex;gap:8px}
-.linha input{flex:1;padding:12px;border-radius:10px;border:none;font-size:20px;text-align:center}
-.linha .btn-salvar{flex:1;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+.linha input{flex:1;padding:13px;border-radius:10px;border:none;font-size:22px;text-align:center}
+.linha button{flex:1;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
-.box{background:#2a0a5e;border-radius:10px;padding:5px;text-align:center}
-.box b{color:#ff5ec4;font-size:15px;display:block}
-.box span{font-size:11px;color:#ddd}
-canvas{width:100%!important;height:60px!important;margin-top:6px}
-.hist{max-height:110px;overflow:auto;margin-top:6px}
-.item{display:flex;justify-content:space-between;background:#2a0a5e;padding:6px 8px;border-radius:6px;margin-bottom:4px;font-size:13px;font-weight:bold}
-.item small{color:#ff5ec4;font-weight:normal}
+.box{background:#2a0a5e;border-radius:10px;padding:6px;text-align:center}
+.box b{color:#ff5ec4;font-size:16px;display:block}
+.box span{font-size:11px}
+.hist{max-height:140px;overflow:auto;margin-top:8px}
+.item{display:flex;justify-content:space-between;background:#2a0a5e;padding:8px;border-radius:8px;margin-bottom:5px;font-weight:bold}
+.item small{color:#ff5ec4}
 .btn-mini{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#ff00ff;color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;z-index:100;display:none}
-.btn-limpar{width:100%;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:bold;margin-top:6px}
+.btn-limpar{width:100%;background:#ef4444;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;margin-top:6px}
 </style>
 </head>
 <body>
-<iframe class="jogo" src="https://pingol.io/game/launch/6819212?mode=real" allowfullscreen></iframe>
+<iframe class="jogo" src="https://pingol.io/game/launch/6819212?mode=real"></iframe>
 <div class="radar" id="radar">
-<div class="radar-top"><b>O RADAR - COM HORARIO</b><button class="btn-tampar" onclick="tampar()">TAMPAR</button></div>
+<div class="top"><b>O RADAR - COM HORARIO</b><button class="btn-tampar" onclick="tampar()">TAMPAR</button></div>
 <div class="linha">
-<input id="valor" type="number" step="0.01" placeholder="Vela Ex: 2.45" inputmode="decimal">
-<button class="btn-salvar" onclick="salvar()">SALVAR</button>
+<input id="valor" type="number" step="0.01" placeholder="Ex: 14.77">
+<button onclick="salvar()">SALVAR</button>
 </div>
 <div class="grid">
 <div class="box"><b id="total">0</b><span>Rodadas</span></div>
@@ -41,33 +40,48 @@ canvas{width:100%!important;height:60px!important;margin-top:6px}
 <div class="box"><b id="maior">0x</b><span>Maior</span></div>
 <div class="box"><b id="rosas">0</b><span>Rosas</span></div>
 </div>
-<canvas id="grafico"></canvas>
 <div class="hist" id="lista"></div>
 <button class="btn-limpar" onclick="limpar()">LIMPAR</button>
 </div>
 <button class="btn-mini" id="btnMini" onclick="mostrar()">MOSTRAR RADAR</button>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-let dados=JSON.parse(localStorage.getItem('radar2')||'[]');
-let chart;
-function horaAgora(){let d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');}
-function atualizar(){
-let vals=dados.map(x=>x.v);
-document.getElementById('total').innerText=dados.length;
-let media=dados.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2):0;
-document.getElementById('media').innerText=media+'x';
-document.getElementById('maior').innerText=(dados.length?Math.max(...vals):0)+'x';
-document.getElementById('rosas').innerText=vals.filter(v=>v>=10).length;
-document.getElementById('lista').innerHTML=dados.slice().reverse().map((x,i)=>'<div class="item"><span>'+x.v.toFixed(2)+'x</span><small>'+x.h+'</small></div>').join('')||'<p style="text-align:center;color:#ccc">Nenhuma vela ainda - digita e salva</p>';
-let ctx=document.getElementById('grafico').getContext('2d');
-if(chart) chart.destroy();
-chart=new Chart(ctx,{type:'line',data:{labels:vals.map((_,[STRIPPED]
+let dados = JSON.parse(localStorage.getItem('radar3') || '[]');
+function hora(){
+let d = new Date();
+let h = String(d.getHours()).padStart(2,'0');
+let m = String(d.getMinutes()).padStart(2,'0');
+let s = String(d.getSeconds()).padStart(2,'0');
+return h+':'+m+':'+s;
 }
-function salvar(){let v=parseFloat(document.getElementById('valor').value);if(!v) return alert('Digite a vela!');dados.push({v:v,h:horaAgora()});localStorage.setItem('radar2',JSON.stringify(dados));document.getElementById('valor').value='';document.getElementById('valor').focus();atualizar();}
-document.getElementById('valor').addEventListener('keydown',function(e){if(e.key==='Enter') salvar();});
+function atualizar(){
+let vals = dados.map(function(x){return x.v});
+document.getElementById('total').innerText = dados.length;
+let med = dados.length ? (vals.reduce(function(a,b){return a+b},0)/vals.length).toFixed(2) : '0';
+document.getElementById('media').innerText = med+'x';
+document.getElementById('maior').innerText = (dados.length ? Math.max.apply(null, vals) : 0)+'x';
+document.getElementById('rosas').innerText = vals.filter(function(v){return v>=10}).length;
+let html = '';
+for(let i=dados.length-1;i>=0;i--){
+html += '<div class="item"><span>'+dados[i].v.toFixed(2)+'x</span><small>'+dados[i].h+'</small></div>';
+}
+if(!html) html = '<p style="text-align:center">Nenhuma vela ainda</p>';
+document.getElementById('lista').innerHTML = html;
+}
+function salvar(){
+let campo = document.getElementById('valor');
+let v = parseFloat(campo.value);
+if(!v){alert('Digite a vela!');return;}
+dados.push({v:v, h:hora()});
+localStorage.setItem('radar3', JSON.stringify(dados));
+campo.value = '';
+campo.focus();
+atualizar();
+}
+function limpar(){
+if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar3');atualizar();}
+}
 function tampar(){document.getElementById('radar').style.display='none';document.getElementById('btnMini').style.display='block';}
 function mostrar(){document.getElementById('radar').style.display='block';document.getElementById('btnMini').style.display='none';}
-function limpar(){if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar2');atualizar();}}
 atualizar();
 </script>
 </body>
