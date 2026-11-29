@@ -1,32 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080713"><title>O Radar Aviator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>O RADAR - Aviator</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0014">
 <style>
-:root{--bg:#070611;--panel:#0b0b1b;--purple:#a100ff;--pink:#ff168c;--blue:#168dff;--green:#00e68a;--muted:#aeb2cf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17102b,#05050c 60%);color:#f7f4ff;font-family:Arial,sans-serif;padding:16px}.wrap{max-width:900px;margin:auto}.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 18px}.radar{width:82px;height:82px;border:3px solid var(--blue);border-right-color:var(--pink);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 18px #772cff,inset 0 0 18px #772cff;font-size:38px}.brand{font-size:clamp(28px,7vw,48px);font-weight:900;font-style:italic;line-height:.95}.brand span{display:block;color:#ff164b}.tag{color:#ddd;font-style:italic;margin-top:8px}.panel{background:linear-gradient(145deg,#101027,#080812);border:1px solid var(--purple);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 0 12px #7200cc55}.panel h2{font-size:18px;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,button{font:inherit;border-radius:12px;padding:13px;border:1px solid #8134d8;background:#080817;color:white;width:100%}button{background:linear-gradient(90deg,#7300e8,#d000a8);font-weight:bold;border:0;cursor:pointer}button:active{transform:scale(.99)}.wide{grid-column:1/-1}.hint{color:var(--muted);font-size:12px;margin-top:9px}.chartbox{height:220px;border:1px solid #5920a5;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 48px,#14213a 49px 50px),repeating-linear-gradient(90deg,transparent 0 74px,#14213a 75px 76px),#050916}canvas{width:100%;height:100%;display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat{padding:12px 5px;border-right:1px solid #3d285c}.stat:last-child{border:0}.stat small{display:block;color:#c6c2dc}.stat strong{display:block;font-size:25px;margin-top:8px}.pink{color:var(--pink)}.green{color:var(--green)}.purple{color:#b65cff}.entry{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #29213d;gap:12px}.entry:last-child{border:0}.mult{font-weight:bold;padding:7px 12px;border:1px solid var(--green);border-radius:18px;color:var(--green);min-width:86px;text-align:center}.mult.high{color:#d28aff;border-color:#9b39ff}.empty{color:var(--muted);text-align:center;padding:18px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{font-size:13px}.danger{background:#321020;border:1px solid #b52c62}.footer{text-align:center;color:#85839d;font-size:11px;margin:18px 0}@media(max-width:480px){body{padding:11px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid #3d285c}.head{gap:10px}.radar{width:68px;height:68px}}
-</style></head>
-<body><main class="wrap">
-<header class="head"><div class="radar">✈</div><div><div class="brand">O RADAR <span>AVIATOR</span></div><div class="tag">Analise • Acompanhe • Decida</div></div></header>
-<section class="panel"><h2>ADICIONAR NOVA RODADA</h2><form id="addForm" class="formgrid"><input id="multiplier" type="number" min="1" step="0.01" placeholder="Multiplicador (ex.: 2.35)" required><input id="roundTime" type="datetime-local" required><button class="wide" type="submit">＋ REGISTRAR RODADA</button></form><div class="hint">Digite o multiplicador que apareceu no jogo. O painel apenas registra os dados informados; não prevê resultados.</div></section>
-<section class="panel"><h2>GRÁFICO DE VELAS — HISTÓRICO REGISTRADO</h2><div class="chartbox"><canvas id="chart"></canvas></div></section>
-<section class="panel"><h2>ESTATÍSTICAS</h2><div class="stats"><div class="stat"><small>Maior multiplicador</small><strong class="pink" id="max">—</strong></div><div class="stat"><small>Última rodada</small><strong class="green" id="last">—</strong></div><div class="stat"><small>Média registrada</small><strong class="purple" id="avg">—</strong></div></div></section>
-<section class="panel"><h2>HISTÓRICO DAS RODADAS <span id="count" style="color:#b65cff"></span></h2><div id="history" class="empty">Nenhuma rodada cadastrada ainda.</div><div class="actions"><button type="button" id="exportBtn">EXPORTAR BACKUP</button><button type="button" class="danger" id="clearBtn">APAGAR HISTÓRICO</button></div><input id="importFile" type="file" accept="application/json" hidden></section>
-<div class="footer">O RADAR AVIATOR • Painel demonstrativo de registro manual</div></main>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#000;padding:12px;color:#fff}
+.painel{background:linear-gradient(180deg,#1a0033,#0a0014);border:2px solid #ff00cc;border-radius:18px;padding:12px;box-shadow:0 0 20px #ff00cc55;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:32px;font-weight:900;color:#ff1e5a;line-height:.8;font-style:italic}
+.logo small{font-size:12px;letter-spacing:2px;color:#fff;font-style:normal}
+.sub{font-size:14px;font-weight:700}
+.sub span{display:block;font-size:11px;color:#aaa;font-weight:400}
+.online{background:#00c853;color:#fff;font-size:10px;padding:4px 10px;border-radius:20px;font-weight:900;text-align:center;margin-bottom:6px}
+.hora{border:1px solid #fff;border-radius:10px;padding:6px 10px;font-size:13px;text-align:center}
+.box{background:#0d0620;border:1px solid #7b00ff;border-radius:14px;padding:10px;margin-bottom:10px}
+input{width:100%;background:#000;border:2px solid #ff00cc;color:#fff;font-size:28px;font-weight:900;text-align:center;padding:12px;border-radius:12px;margin:8px 0;outline:none}
+.btn{width:100%;background:#ff1e5a;color:#fff;border:none;padding:14px;border-radius:12px;font-size:18px;font-weight:900}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.stat{background:#0d0620;border:1px solid #7b00ff;border-radius:12px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:10px;color:#ccc}
+.stat:nth-child(1) b{color:#fff}
+.stat:nth-child(2) b{color:#00bfff}
+.stat:nth-child(3) b{color:#ff2d55}
+.stat:nth-child(4) b{color:#c86bff}
+canvas{width:100%;height:180px;background:#05001a;border-radius:10px}
+.hist{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.v{border-radius:10px;padding:8px 2px;text-align:center;background:#001a33;border:1px solid #007bff}
+.v.rosa{background:#2a001a;border-color:#ff00cc}
+.v b{display:block;font-size:15px;color:#00bfff}
+.v.rosa b{color:#ff00cc}
+.v span{font-size:11px;color:#fff}
+.footer{text-align:center;font-size:10px;letter-spacing:2px;color:#aaa;padding:12px}
+.clear{width:100%;background:transparent;border:1px solid #ff2d55;color:#ff2d55;padding:10px;border-radius:12px;font-weight:900;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="painel">
+<div class="top">
+<div><div class="logo">✈️ Aviator</div><div class="sub">Painel de Registro<span>Histórico das Rodadas</span></div></div>
+<div><div class="online">● ONLINE</div><div class="hora" id="clock">21:29:17<br>28/11/2026</div></div>
+</div>
+</div>
+
+<div class="box">
+<div style="text-align:center;font-size:12px;color:#aaa">ADICIONAR NOVA VELA</div>
+<input id="vela" type="number" inputmode="decimal" step="0.01" placeholder="Ex: 5.14">
+<button class="btn" onclick="salvar()">SALVAR VELA 🚀</button>
+</div>
+
+<div class="stats">
+<div class="stat"><span>Total de Rodadas</span><b id="total">0</b></div>
+<div class="stat"><span>Último Resultado</span><b id="ultimo">0x</b></div>
+<div class="stat"><span>Maior Vela</span><b id="maior">0x</b></div>
+<div class="stat"><span>Média</span><b id="media">0x</b></div>
+</div>
+
+<div class="box"><canvas id="graf" width="340" height="180"></canvas></div>
+
+<div class="box">
+<div style="display:flex;justify-content:space-between"><b>🕐 Histórico de Velas</b><span>Ver Tudo ></span></div>
+<div class="hist" id="lista"></div>
+</div>
+
+<button class="clear" onclick="limpar()">LIMPAR HISTÓRICO</button>
+<div class="footer">👑 ACOMPANHE O HISTÓRICO E FAÇA SUAS ESTRATÉGIAS</div>
+
 <script>
-// ATENÇÃO: para preservar registros antigos, mantenha exatamente a mesma chave usada no seu código anterior.
-// Esta versão usa a chave abaixo. Se o projeto antigo usava outra chave, troque este nome pela chave antiga.
-const STORAGE_KEY = 'radar_aviator_historico';
-let rounds=[];
-try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');rounds=Array.isArray(saved)?saved:[]}catch(e){rounds=[]}
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(rounds))}
-function fmtTime(value){return String(value||'').replace('T',' às ')}
-function render(){const sorted=[...rounds].sort((a,b)=>String(b.date).localeCompare(String(a.date)));$('count').textContent=`(${rounds.length})`;$('history').className=sorted.length?'':'empty';$('history').innerHTML=sorted.length?sorted.map(r=>`<div class="entry"><span>${fmtTime(r.date)}</span><span class="mult ${Number(r.value)>=3?'high':''}">${Number(r.value).toFixed(2)}x</span></div>`).join(''):'Nenhuma rodada cadastrada ainda.';if(rounds.length){const vals=rounds.map(r=>Number(r.value)).filter(Number.isFinite);$('max').textContent=Math.max(...vals).toFixed(2)+'x';$('last').textContent=Number(sorted[0].value).toFixed(2)+'x';$('avg').textContent=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2)+'x'}else{$('max').textContent=$('last').textContent=$('avg').textContent='—'}draw(sorted.slice(0,35).reverse())}
-function draw(data){const c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);if(!data.length){ctx.fillStyle='#aaa';ctx.font='14px Arial';ctx.fillText('Adicione rodadas para visualizar o gráfico',14,h/2);return}const max=Math.max(5,...data.map(x=>Number(x.value))),step=w/data.length;data.forEach((r,i)=>{const v=Number(r.value),bar=Math.max(8,(v/max)*(h-35)),x=i*step+step/2;ctx.strokeStyle=v>=2?'#00e68a':'#ff277e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,h-12);ctx.lineTo(x,h-bar-12);ctx.stroke();ctx.fillStyle=v>=2?'#00d985':'#f12c75';ctx.fillRect(x-Math.max(3,step*.22),h-bar-12,Math.max(6,step*.44),Math.max(5,bar*.42));ctx.fillRect(x-Math.max(3,step*.22),h-bar*.42-12,Math.max(6,step*.44),Math.max(5,bar*.42))})}
-$('addForm').addEventListener('submit',e=>{e.preventDefault();const value=Number($('multiplier').value),date=$('roundTime').value;if(!Number.isFinite(value)||value<1||!date)return;rounds.push({value,date});save();$('multiplier').value='';render()});
-$('roundTime').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(rounds,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-o-radar-aviator.json';a.click();URL.revokeObjectURL(a.href)};
-$('clearBtn').onclick=()=>{if(confirm('Tem certeza que deseja apagar todo o histórico salvo neste navegador?')){rounds=[];save();render()}};
-window.addEventListener('resize',()=>render());render();
-</script></body></html>
+let dados=JSON.parse(localStorage.getItem('radar')||'[]');
+function salvar(){
+ let v=parseFloat(document.getElementById('vela').value);
+ if(!v) return alert('Digite a vela!');
+ let h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ dados.push({v:v,h:h}); if(dados.length>50) dados.shift();
+ localStorage.setItem('radar',JSON.stringify(dados));
+ document.getElementById('vela').value=''; render();
+}
+function limpar(){ if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar');render();} }
+function render(){
+ if(!dados.length){document.getElementById('lista').innerHTML='<div style="grid-column:span 6;text-align:center;color:#888;padding:10px">Nenhuma vela ainda</div>'; return;}
+ document.getElementById('total').textContent=dados.length;
+ document.getElementById('ultimo').textContent=dados[dados.length-1].v.toFixed(2)+'x';
+ document.getElementById('maior').textContent=Math.max(...dados.map(d=>d.v)).toFixed(2)+'x';
+ document.getElementById('media').textContent=(dados.reduce((a,b)=>a+b.v,0)/dados.length).toFixed(2)+'x';
+ document.getElementById('lista').innerHTML=dados.slice().reverse().slice(0,12).map(d=>`<div class="v ${d.v>=10?'rosa':''}"><b>${d.v.toFixed(2)}x</b><span>${d.h}</span></div>`).join('');
+ // gráfico
+ let c=document.getElementById('graf'), ctx=c.getContext('2d');
+ ctx.clearRect(0,0,340,180); ctx.strokeStyle='#222';
+ for(let y=0;y<180;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(340,y);ctx.stroke();}
+ let ult=dados.slice(-20); let max=Math.max(...ult.map(d=>d.v),10);
+ ult.forEach((d,i)=>{
+   let x=10+i*(320/20), h=(Math.log(d.v)/Math.log(max))*140, y=170-h;
+   ctx.fillStyle=d.v>=10?'#ff00cc':'#00bfff'; ctx.fillRect(x,y-4,14,Math.max(6,h));
+ });
+}
+setInterval(()=>{let d=new Date();document.getElementById('clock').innerHTML=d.toLocaleTimeString('pt-BR')+'<br>'+d.toLocaleDateString('pt-BR')},1000);
+render();
+</script>
+</body>
+</html>
