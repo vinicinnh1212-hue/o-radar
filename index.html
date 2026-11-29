@@ -6,45 +6,40 @@
 <title>O RADAR - Aviator</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#12002b;color:#fff;padding:12px}
-h1{text-align:center;font-size:32px;background:linear-gradient(90deg,#00d4ff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{text-align:center;color:#ccc;font-size:12px;margin-bottom:12px}
-.btn-jogo{display:block;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;text-align:center;padding:14px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:17px;margin-bottom:12px}
-.card{background:#1e0a4a;border:1px solid #7c3aed;border-radius:16px;padding:12px;margin-bottom:12px}
-.card h2{font-size:18px;margin-bottom:10px}
-input{width:100%;padding:13px;border-radius:10px;border:none;font-size:20px;text-align:center;margin-bottom:10px}
-.btn-salvar{width:100%;background:#22c55e;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:17px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.box{background:#2a0a5e;border-radius:12px;padding:10px;text-align:center}
-.box b{color:#ff5ec4;font-size:20px;display:block}
-.box span{font-size:13px;color:#ddd}
-canvas{width:100%!important;height:130px!important;margin-top:8px}
-.hist{max-height:160px;overflow:auto}
-.item{display:flex;justify-content:space-between;background:#2a0a5e;padding:8px 10px;border-radius:8px;margin-bottom:6px;font-weight:bold}
-.btn-limpar{width:100%;background:#ef4444;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;margin-top:8px}
+body{background:#000;color:#fff;overflow:hidden}
+.jogo{width:100%;height:100vh;border:none;display:block}
+.radar{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);background:#1e0a4a;border:2px solid #ff00ff;border-radius:16px;padding:12px;z-index:99;box-shadow:0 0 30px #000}
+.radar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.radar-top b{font-size:20px}
+.btn-tampar{background:#ff00ff;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:bold}
+input{width:100%;padding:11px;border-radius:10px;border:none;font-size:18px;text-align:center;margin-bottom:8px}
+.btn-salvar{width:100%;background:#22c55e;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:bold;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
+.box{background:#2a0a5e;border-radius:10px;padding:6px;text-align:center}
+.box b{color:#ff5ec4;font-size:16px;display:block}
+.box span{font-size:11px;color:#ddd}
+canvas{width:100%!important;height:80px!important;margin-top:6px}
+.hist{max-height:80px;overflow:auto;margin-top:6px}
+.item{display:flex;justify-content:space-between;background:#2a0a5e;padding:5px 8px;border-radius:6px;margin-bottom:4px;font-size:13px;font-weight:bold}
+.btn-mini{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#ff00ff;color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;z-index:100;display:none}
 </style>
 </head>
 <body>
-<h1>O RADAR</h1>
-<p class="sub">AVIATOR - HISTORICO - ESTATISTICAS</p>
-<a class="btn-jogo" href="https://pingol.io/game/launch/6819212?mode=real" target="_blank">ABRIR JOGO AVIATOR</a>
-<div class="card">
-<h2>Registrar Rodada</h2>
+<iframe class="jogo" src="https://pingol.io/game/launch/6819212?mode=real" allowfullscreen></iframe>
+<div class="radar" id="radar">
+<div class="radar-top"><b>O RADAR</b><button class="btn-tampar" onclick="tampar()">TAMPAR</button></div>
 <input id="valor" type="number" step="0.01" placeholder="Ex: 2.45">
 <button class="btn-salvar" onclick="salvar()">SALVAR RODADA</button>
 <div class="grid">
 <div class="box"><b id="total">0</b><span>Rodadas</span></div>
 <div class="box"><b id="media">0x</b><span>Media</span></div>
 <div class="box"><b id="maior">0x</b><span>Maior</span></div>
-<div class="box"><b id="rosas">0</b><span>Rosas 10x+</span></div>
+<div class="box"><b id="rosas">0</b><span>Rosas</span></div>
 </div>
 <canvas id="grafico"></canvas>
-</div>
-<div class="card">
-<h2>Historico</h2>
 <div class="hist" id="lista"></div>
-<button class="btn-limpar" onclick="limpar()">LIMPAR HISTORICO</button>
 </div>
+<button class="btn-mini" id="btnMini" onclick="mostrar()">MOSTRAR RADAR</button>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 let dados=JSON.parse(localStorage.getItem('radar')||'[]');
@@ -58,10 +53,11 @@ document.getElementById('rosas').innerText=dados.filter(v=>v>=10).length;
 document.getElementById('lista').innerHTML=dados.slice().reverse().map((v,i)=>'<div class="item"><span>Rodada '+(dados.length-i)+'</span><span>'+v.toFixed(2)+'x</span></div>').join('')||'<p style="text-align:center;color:#ccc">Nenhuma rodada ainda</p>';
 let ctx=document.getElementById('grafico').getContext('2d');
 if(chart) chart.destroy();
-chart=new Chart(ctx,{type:'line',data:{labels:dados.map((_,i)=>i+1),datasets:[{data:dados,borderColor:'#ff00ff',backgroundColor:'rgba(255,0,255,0.2)',fill:true,tension:0.4}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{color:'#fff'}},x:{ticks:{color:'#fff'}}}}});
+chart=new Chart(ctx,{type:'line',data:{labels:dados.map((_,[STRIPPED]
 }
 function salvar(){let v=parseFloat(document.getElementById('valor').value);if(!v) return alert('Digite o valor!');dados.push(v);localStorage.setItem('radar',JSON.stringify(dados));document.getElementById('valor').value='';atualizar();}
-function limpar(){if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar');atualizar();}}
+function tampar(){document.getElementById('radar').style.display='none';document.getElementById('btnMini').style.display='block';}
+function mostrar(){document.getElementById('radar').style.display='block';document.getElementById('btnMini').style.display='none';}
 atualizar();
 </script>
 </body>
