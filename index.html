@@ -10,11 +10,13 @@ body{background:#000;color:#fff}
 .jogo{width:100%;height:100vh;border:none;display:block}
 .radar{position:fixed;left:0;right:0;bottom:0;background:#1e0a4a;border-top:3px solid #ff00ff;border-radius:16px 16px 0 0;padding:10px;z-index:99}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.top b{font-size:19px}
+.top b{font-size:18px}
 .btn-tampar{background:#ff00ff;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:bold}
-.linha{display:flex;gap:8px}
-.linha input{flex:1;padding:13px;border-radius:10px;border:none;font-size:22px;text-align:center}
-.linha button{flex:1;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:18px}
+.linha{display:flex;gap:6px}
+.linha input{padding:13px;border-radius:10px;border:none;font-size:20px;text-align:center}
+#valor{flex:1.2}
+#hora{flex:1}
+.linha button{flex:1;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:17px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
 .box{background:#2a0a5e;border-radius:10px;padding:6px;text-align:center}
 .box b{color:#ff5ec4;font-size:16px;display:block}
@@ -24,6 +26,7 @@ body{background:#000;color:#fff}
 .item small{color:#ff5ec4}
 .btn-mini{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#ff00ff;color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;z-index:100;display:none}
 .btn-limpar{width:100%;background:#ef4444;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;margin-top:6px}
+.dica{font-size:11px;color:#ccc;text-align:center;margin-top:4px}
 </style>
 </head>
 <body>
@@ -31,9 +34,11 @@ body{background:#000;color:#fff}
 <div class="radar" id="radar">
 <div class="top"><b>O RADAR - COM HORARIO</b><button class="btn-tampar" onclick="tampar()">TAMPAR</button></div>
 <div class="linha">
-<input id="valor" type="number" step="0.01" placeholder="Ex: 14.77">
+<input id="valor" type="number" step="0.01" placeholder="Vela">
+<input id="hora" type="text" placeholder="19:37" inputmode="numeric">
 <button onclick="salvar()">SALVAR</button>
 </div>
+<p class="dica">Se deixar o horario vazio, ele usa a hora de agora. Se colocar 19:37, ele salva 19:37</p>
 <div class="grid">
 <div class="box"><b id="total">0</b><span>Rodadas</span></div>
 <div class="box"><b id="media">0x</b><span>Media</span></div>
@@ -45,13 +50,10 @@ body{background:#000;color:#fff}
 </div>
 <button class="btn-mini" id="btnMini" onclick="mostrar()">MOSTRAR RADAR</button>
 <script>
-let dados = JSON.parse(localStorage.getItem('radar3') || '[]');
-function hora(){
+let dados = JSON.parse(localStorage.getItem('radar4') || '[]');
+function horaAgora(){
 let d = new Date();
-let h = String(d.getHours()).padStart(2,'0');
-let m = String(d.getMinutes()).padStart(2,'0');
-let s = String(d.getSeconds()).padStart(2,'0');
-return h+':'+m+':'+s;
+return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
 }
 function atualizar(){
 let vals = dados.map(function(x){return x.v});
@@ -68,18 +70,19 @@ if(!html) html = '<p style="text-align:center">Nenhuma vela ainda</p>';
 document.getElementById('lista').innerHTML = html;
 }
 function salvar(){
-let campo = document.getElementById('valor');
-let v = parseFloat(campo.value);
+let v = parseFloat(document.getElementById('valor').value);
 if(!v){alert('Digite a vela!');return;}
-dados.push({v:v, h:hora()});
-localStorage.setItem('radar3', JSON.stringify(dados));
-campo.value = '';
-campo.focus();
+let h = document.getElementById('hora').value.trim();
+if(!h) h = horaAgora();
+if(h.length==5) h = h+':00';
+dados.push({v:v, h:h});
+localStorage.setItem('radar4', JSON.stringify(dados));
+document.getElementById('valor').value='';
+document.getElementById('hora').value='';
+document.getElementById('valor').focus();
 atualizar();
 }
-function limpar(){
-if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar3');atualizar();}
-}
+function limpar(){if(confirm('Limpar tudo?')){dados=[];localStorage.removeItem('radar4');atualizar();}}
 function tampar(){document.getElementById('radar').style.display='none';document.getElementById('btnMini').style.display='block';}
 function mostrar(){document.getElementById('radar').style.display='block';document.getElementById('btnMini').style.display='none';}
 atualizar();
