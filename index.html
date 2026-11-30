@@ -3,62 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O RADAR</title>
+<title>O RADAR - AO VIVO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0a0014;color:#fff;padding:10px;overflow-x:hidden}
-.top{background:#16002e;border:1px solid #2d005a;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:22px;color:#ff2d55;font-style:italic}
-.top b span{color:#fff;font-size:13px;display:block;font-style:normal;font-weight:400}
-.live{display:flex;align-items:center;gap:6px;background:#12002a;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900}
-.dot{width:9px;height:9px;background:#00ff88;border-radius:50%;animation:piscar 1s infinite}
-@keyframes piscar{50%{opacity:.2}}
-.hora{font-size:18px;font-weight:900;text-align:right}
-.painel{background:radial-gradient(circle at 50% 0%, #2a0066, #0f0026);border:1px solid #3a00aa;border-radius:20px;margin-top:10px;padding:16px 12px 10px;text-align:center;overflow:hidden;position:relative;height:210px}
-.aviao{font-size:38px;position:absolute;left:-60px;top:35px;animation:voar 3s linear infinite;z-index:5}
-@keyframes voar{0%{left:-60px;top:45px;transform:rotate(0deg)}50%{top:10px}100%{left:110%;top:40px}}
-.vela-voando{position:absolute;bottom:-30px;font-weight:900;font-size:18px;animation:subir 3s linear infinite;opacity:.9}
-@keyframes subir{0%{bottom:-30px;opacity:0}20%{opacity:1}100%{bottom:190px;opacity:0}}
-#velaGrande{font-size:68px;font-weight:900;line-height:1;text-shadow:0 0 25px currentColor;margin-top:18px;position:relative;z-index:2}
-.rosa{color:#ff2d55}.roxo{color:#c86bff}.verde{color:#00ff88}
-#horaGrande{margin-top:8px;color:#ddd;font-size:14px;position:relative;z-index:2}
-#status{font-size:11px;color:#888;margin-top:4px}
-.historico{margin-top:10px;background:#16002e;border:1px solid #2d005a;border-radius:16px;padding:12px}
-.historico-top{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chip{min-width:78px;text-align:center;padding:8px 6px;border-radius:20px;font-weight:900;font-size:15px;animation:entrar .5s}
-@keyframes entrar{from{transform:scale(.5);opacity:0}}
-.chip small{display:block;font-size:10px;font-weight:400;opacity:.8}
-.green{background:#0a2e1a;color:#00ff88;border:1px solid #00ff88}
-.purple{background:#2a0066;color:#c86bff;border:1px solid #b04dff}
-.pink{background:#3a001a;color:#ff2d55;border:1px solid #ff2d55}
-.lista{margin-top:10px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:9px 6px;border-bottom:1px solid #222}
-.pill{padding:5px 12px;border-radius:20px;font-weight:900;min-width:72px;text-align:center;font-size:14px}
+body{background:#0a0014;color:#fff;overflow:hidden}
+.topo{background:#16002e;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.topo b{font-size:22px;color:#ff2d55;font-style:italic}
+.topo b span{color:#fff;font-size:11px;display:block;font-weight:400;font-style:normal}
+.live{background:#12002a;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:900;display:flex;gap:6px;align-items:center}
+.dot{width:9px;height:9px;background:#00ff88;border-radius:50%;animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+.historico-top{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#00000055;white-space:nowrap}
+.historico-top::-webkit-scrollbar{display:none}
+.chip{padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900;min-width:62px;text-align:center}
+.c1{background:#0a2e1a;color:#00ff88}.c2{background:#2a0066;color:#c86bff}.c3{background:#3a001a;color:#ff2d55}
+.palco{position:relative;height:52vh;background:radial-gradient(circle at 50% 100%,#2a0066 0%,#0a0014 70%);overflow:hidden}
+#curva{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#aviao{position:absolute;font-size:42px;left:10px;bottom:10px;z-index:3;transition:none;transform:rotate(-8deg)}
+#mult{position:absolute;left:0;top:38%;width:100%;text-align:center;font-size:72px;font-weight:900;z-index:2;text-shadow:0 0 30px #ff2d55}
+#voou{position:absolute;left:0;top:32%;width:100%;text-align:center;display:none;z-index:4}
+#voou div:first-child{font-size:18px;letter-spacing:2px}
+#voou div:last-child{font-size:72px;font-weight:900;color:#ff2d55}
+#espera{position:absolute;left:0;top:45%;width:100%;text-align:center;font-size:18px;color:#ccc;display:none;z-index:4}
+#barra{position:absolute;left:0;bottom:0;height:6px;background:#ff2d55;width:0%}
+.baixo{padding:12px}
+.btnAposta{background:#1a0033;border-radius:16px;padding:12px;margin-bottom:10px}
+.btnAposta .linha{display:flex;justify-content:space-between;font-size:12px;color:#aaa;margin-bottom:8px}
+.btnVerde{background:#00c853;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:18px;font-weight:900}
+.lista{display:flex;justify-content:space-between;font-size:12px;color:#aaa;padding:4px 12px}
 </style>
 </head>
 <body>
-<div class="top"><div><b>✈ Aviator <span>O RADAR • Histórico das Rodadas</span></b></div><div><div class="live"><div class="dot"></div> AO VIVO</div><div class="hora"><span id="relogio">--:--:--</span><small id="dataHoje">--/--/----</small></div></div></div>
-<div class="painel">
-<div class="aviao">✈️</div>
-<div class="vela-voando" style="left:15%;color:#00ff88;animation-delay:0s">1.38x 🚀</div>
-<div class="vela-voando" style="left:55%;color:#c86bff;animation-delay:1s">3.14x 🚀</div>
-<div class="vela-voando" style="left:85%;color:#ff2d55;animation-delay:2s">39.95x 🚀</div>
-<div style="font-size:11px;letter-spacing:2px;color:#bbb;position:relative;z-index:2">VELA ATUAL</div>
-<div id="velaGrande" class="rosa">39.95x</div>
-<div id="horaGrande">🕐 20:57:42</div>
-<div id="status">Só mostrando o histórico</div>
+<div class="topo"><div><b>✈ Aviator<span>O RADAR • AO VIVO</span></b></div><div style="text-align:right"><div class="live"><div class="dot"></div> AO VIVO</div><div id="relogio" style="font-weight:900;margin-top:4px">--:--:--</div></div></div>
+<div class="historico-top" id="hist"></div>
+<div class="palco">
+<svg id="curva" viewBox="0 0 400 300" preserveAspectRatio="none"><path id="trilha" d="M0,300 L0,300" stroke="#ff2d55" stroke-width="5" fill="rgba(255,45,85,0.25)"/></svg>
+<div id="aviao">✈️</div>
+<div id="mult">1.00x</div>
+<div id="voou"><div>VOOU PARA LONGE!</div><div id="voouVal">4.57x</div></div>
+<div id="espera">Aguardando próxima rodada... <b id="contagem">5</b></div>
+<div id="barra"></div>
 </div>
-<div class="historico"><div class="historico-top"><span>🕐 Histórico das Velas</span><span id="cont">7 velas</span></div><div class="chips" id="chips"></div><div class="lista" id="lista"></div></div>
+<div class="baixo">
+<div class="btnAposta"><div class="linha"><span>Aposta</span><span>Automático</span></div><div style="display:flex;gap:10px"><div style="background:#000;padding:10px 14px;border-radius:10px;font-weight:900">1.00</div><button class="btnVerde" style="flex:1">Aposta<br><span style="font-size:13px;font-weight:400">1.00 BRL</span></button></div></div>
+<div class="btnAposta"><div class="linha"><span>Aposta</span><span>Automático</span></div><div style="display:flex;gap:10px"><div style="background:#000;padding:10px 14px;border-radius:10px;font-weight:900">1.00</div><button class="btnVerde" style="flex:1">Aposta<br><span style="font-size:13px;font-weight:400">1.00 BRL</span></button></div></div>
+<div class="lista"><span>Apostas</span><span>Anterior</span><span>Topo</span></div>
+</div>
 <script>
-let dados=[{v:39.95,hora:"20:57:42"},{v:1.38,hora:"20:57:10"},{v:3.14,hora:"20:56:45"},{v:2.01,hora:"20:56:12"},{v:8.45,hora:"20:55:50"},{v:1.12,hora:"20:55:20"},{v:15.20,hora:"20:54:55"}];
-let idx=0;
-function cor(v){if(v>=8)return 'pink';if(v>=3)return 'purple';return 'green'}
-function corG(v){if(v>=8)return 'rosa';if(v>=3)return 'roxo';return 'verde'}
-function render(){document.getElementById('cont').textContent=dados.length+' velas';document.getElementById('chips').innerHTML=dados.map(d=>'<div class="chip '+cor(d.v)+'">'+d.v.toFixed(2)+'x<small>'+d.hora+'</small></div>').join('');document.getElementById('lista').innerHTML=dados.map(d=>'<div class="row"><span>🕐 '+d.hora+'</span><span class="pill '+cor(d.v)+'">'+d.v.toFixed(2)+'x</span></div>').join('')}
-setInterval(()=>{idx++;if(idx>=dados.length)idx=0;let d=dados[idx];let el=document.getElementById('velaGrande');el.textContent=d.v.toFixed(2)+'x';el.className=corG(d.v);document.getElementById('horaGrande').textContent='🕐 '+d.hora},2000);
-setInterval(()=>{let a=new Date();document.getElementById('relogio').textContent=a.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'});document.getElementById('dataHoje').textContent=a.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})},1000);
-render();
+let hist=[4.57,3.34,1.69,3.21,5.33,4.20,1.02,7.17];
+let mult=1, alvo=0, rodando=false, t=0;
+function cor(v){if(v>=8)return 'c3';if(v>=3)return 'c2';return 'c1'}
+function desenhaHist(){document.getElementById('hist').innerHTML=hist.map(v=>'<div class="chip '+cor(v)+'">'+v.toFixed(2)+'x</div>').join('')}
+function novaRodada(){
+  // Sorteia onde vai explodir, igual de verdade
+  let r=Math.random();
+  if(r<0.45) alvo=1+Math.random()*1.5;
+  else if(r<0.8) alvo=2+Math.random()*3;
+  else alvo=5+Math.random()*8;
+  mult=1; t=0; rodando=true;
+  document.getElementById('voou').style.display='none';
+  document.getElementById('espera').style.display='none';
+  document.getElementById('mult').style.display='block';
+  document.getElementById('aviao').style.display='block';
+}
+function loop(){
+  if(rodando){
+    t+=0.016;
+    mult=1+Math.pow(t,1.35)*0.35;
+    if(mult>=alvo){
+      mult=alvo;
+      rodando=false;
+      document.getElementById('voouVal').textContent=mult.toFixed(2)+'x';
+      document.getElementById('voou').style.display='block';
+      document.getElementById('mult').style.display='none';
+      document.getElementById('aviao').style.display='none';
+      hist.unshift(mult); if(hist.length>12) hist.pop(); desenhaHist();
+      let c=5;
+      document.getElementById('espera').style.display='block';
+      let iv=setInterval(()=>{
+        c--; document.getElementById('contagem').textContent=c;
+        if(c<=0){clearInterval(iv); novaRodada();}
+      },1000);
+    }
+    document.getElementById('mult').textContent=mult.toFixed(2)+'x';
+    // Avião sobe e anda
+    let p=Math.min(mult/10,1);
+    let x=p*78, y=Math.pow(p,1.6)*68;
+    document.getElementById('aviao').style.left=(5+x)+'%';
+    document.getElementById('aviao').style.bottom=(5+y)+'%';
+    document.getElementById('aviao').style.transform='rotate('+(-8-p*20)+'deg)';
+    // Linha vermelha
+    let pts='M0,300 '; for(let i=0;i<=20;i++){let pp=i/20*p; pts+='L'+(pp*400)+','+(300-Math.pow(pp,1.6)*220)+' '} 
+    document.getElementById('trilha').setAttribute('d',pts);
+    document.getElementById('barra').style.width=(p*100)+'%';
+  }
+  requestAnimationFrame(loop);
+}
+desenhaHist(); novaRodada(); loop();
+setInterval(()=>{document.getElementById('relogio').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})},1000);
 </script>
 </body>
 </html>
