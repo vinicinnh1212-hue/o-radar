@@ -3,104 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O RADAR - AO VIVO</title>
+<title>O RADAR - HORARIOS</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0a0014;color:#fff;overflow:hidden}
-.topo{background:#16002e;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
-.topo b{font-size:22px;color:#ff2d55;font-style:italic}
-.topo b span{color:#fff;font-size:11px;display:block;font-weight:400;font-style:normal}
-.live{background:#12002a;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:900;display:flex;gap:6px;align-items:center}
-.dot{width:9px;height:9px;background:#00ff88;border-radius:50%;animation:p 1s infinite}
+body{background:#0a0014;min-height:100vh;padding:15px}
+.radar{background:#2a0050;border:2px solid #ff00aa;border-radius:18px;padding:16px}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.topo h2{font-size:24px;color:#fff;font-weight:400}
+.btnTampar{background:#ff00aa;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900}
+.relogio{background:#12002a;border-radius:12px;padding:10px;text-align:center;margin-bottom:12px;display:flex;justify-content:center;align-items:center;gap:8px}
+.relogio .dot{width:10px;height:10px;background:#00ff88;border-radius:50%;animation:p 1s infinite}
 @keyframes p{50%{opacity:.2}}
-.historico-top{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#00000055;white-space:nowrap}
-.historico-top::-webkit-scrollbar{display:none}
-.chip{padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900;min-width:62px;text-align:center}
-.c1{background:#0a2e1a;color:#00ff88}.c2{background:#2a0066;color:#c86bff}.c3{background:#3a001a;color:#ff2d55}
-.palco{position:relative;height:52vh;background:radial-gradient(circle at 50% 100%,#2a0066 0%,#0a0014 70%);overflow:hidden}
-#curva{position:absolute;left:0;bottom:0;width:100%;height:100%}
-#aviao{position:absolute;font-size:42px;left:10px;bottom:10px;z-index:3;transition:none;transform:rotate(-8deg)}
-#mult{position:absolute;left:0;top:38%;width:100%;text-align:center;font-size:72px;font-weight:900;z-index:2;text-shadow:0 0 30px #ff2d55}
-#voou{position:absolute;left:0;top:32%;width:100%;text-align:center;display:none;z-index:4}
-#voou div:first-child{font-size:18px;letter-spacing:2px}
-#voou div:last-child{font-size:72px;font-weight:900;color:#ff2d55}
-#espera{position:absolute;left:0;top:45%;width:100%;text-align:center;font-size:18px;color:#ccc;display:none;z-index:4}
-#barra{position:absolute;left:0;bottom:0;height:6px;background:#ff2d55;width:0%}
-.baixo{padding:12px}
-.btnAposta{background:#1a0033;border-radius:16px;padding:12px;margin-bottom:10px}
-.btnAposta .linha{display:flex;justify-content:space-between;font-size:12px;color:#aaa;margin-bottom:8px}
-.btnVerde{background:#00c853;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:18px;font-weight:900}
-.lista{display:flex;justify-content:space-between;font-size:12px;color:#aaa;padding:4px 12px}
+.relogio b{font-size:24px;color:#fff;letter-spacing:1px}
+.relogio span{font-size:12px;color:#00ff88;font-weight:900}
+#inputVela{width:100%;padding:16px;border:none;border-radius:12px;font-size:24px;text-align:center;font-weight:900;outline:none;margin-bottom:10px}
+.btnSalvar{background:#00c853;border:none;color:#fff;width:100%;padding:16px;border-radius:12px;font-weight:900;font-size:20px}
+.obs{text-align:center;color:#d8bfff;font-size:12px;margin:8px 0 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:#3a0066;border-radius:12px;padding:10px 2px;text-align:center}
+.stat b{display:block;font-size:20px;color:#ff5fb0}
+.stat span{font-size:12px;color:#eee}
+.lista{display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto}
+.item{background:#1a0033;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center}
+.item .esq{display:flex;gap:12px;align-items:center}
+.item .horaBig{font-size:22px;font-weight:900;color:#fff}
+.item .vela{font-size:18px;font-weight:900;color:#ff5fb0}
+.item .saiu{font-size:11px;color:#ccc}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:900}
+.rosa{background:#ff2d55;color:#fff}.roxa{background:#8a2be2;color:#fff}.verde{background:#00c853;color:#fff}
+.btnLimpar{background:#ff2d2d;border:none;color:#fff;width:100%;padding:13px;border-radius:12px;font-weight:900;font-size:16px;margin-top:12px}
+.vazio{text-align:center;padding:16px;font-size:17px;color:#fff}
 </style>
 </head>
 <body>
-<div class="topo"><div><b>✈ Aviator<span>O RADAR • AO VIVO</span></b></div><div style="text-align:right"><div class="live"><div class="dot"></div> AO VIVO</div><div id="relogio" style="font-weight:900;margin-top:4px">--:--:--</div></div></div>
-<div class="historico-top" id="hist"></div>
-<div class="palco">
-<svg id="curva" viewBox="0 0 400 300" preserveAspectRatio="none"><path id="trilha" d="M0,300 L0,300" stroke="#ff2d55" stroke-width="5" fill="rgba(255,45,85,0.25)"/></svg>
-<div id="aviao">✈️</div>
-<div id="mult">1.00x</div>
-<div id="voou"><div>VOOU PARA LONGE!</div><div id="voouVal">4.57x</div></div>
-<div id="espera">Aguardando próxima rodada... <b id="contagem">5</b></div>
-<div id="barra"></div>
+<div class="radar">
+<div class="topo"><h2>O RADAR</h2><button class="btnTampar" onclick="tampar()">TAMPAR</button></div>
+
+<!-- RELOGIO AO VIVO CERTINHO -->
+<div class="relogio"><div class="dot"></div><span>AO VIVO</span><b id="relogio">--:--:--</b></div>
+
+<input id="inputVela" type="number" step="0.01" placeholder="Ex: 2.45" inputmode="decimal">
+<button class="btnSalvar" onclick="salvar()">SALVAR RODADA</button>
+<div class="obs">Quando salvar, ele pega a hora do relógio de cima sozinho</div>
+
+<div class="stats">
+<div class="stat"><b id="sRodadas">0</b><span>Rodadas</span></div>
+<div class="stat"><b id="sMedia">0x</b><span>Media</span></div>
+<div class="stat"><b id="sMaior">0x</b><span>Maior</span></div>
+<div class="stat"><b id="sRosas">0</b><span>Rosas</span></div>
 </div>
-<div class="baixo">
-<div class="btnAposta"><div class="linha"><span>Aposta</span><span>Automático</span></div><div style="display:flex;gap:10px"><div style="background:#000;padding:10px 14px;border-radius:10px;font-weight:900">1.00</div><button class="btnVerde" style="flex:1">Aposta<br><span style="font-size:13px;font-weight:400">1.00 BRL</span></button></div></div>
-<div class="btnAposta"><div class="linha"><span>Aposta</span><span>Automático</span></div><div style="display:flex;gap:10px"><div style="background:#000;padding:10px 14px;border-radius:10px;font-weight:900">1.00</div><button class="btnVerde" style="flex:1">Aposta<br><span style="font-size:13px;font-weight:400">1.00 BRL</span></button></div></div>
-<div class="lista"><span>Apostas</span><span>Anterior</span><span>Topo</span></div>
+<div class="lista" id="lista"><div class="vazio">Nenhuma vela ainda</div></div>
+<button class="btnLimpar" onclick="limpar()">LIMPAR</button>
 </div>
 <script>
-let hist=[4.57,3.34,1.69,3.21,5.33,4.20,1.02,7.17];
-let mult=1, alvo=0, rodando=false, t=0;
-function cor(v){if(v>=8)return 'c3';if(v>=3)return 'c2';return 'c1'}
-function desenhaHist(){document.getElementById('hist').innerHTML=hist.map(v=>'<div class="chip '+cor(v)+'">'+v.toFixed(2)+'x</div>').join('')}
-function novaRodada(){
-  // Sorteia onde vai explodir, igual de verdade
-  let r=Math.random();
-  if(r<0.45) alvo=1+Math.random()*1.5;
-  else if(r<0.8) alvo=2+Math.random()*3;
-  else alvo=5+Math.random()*8;
-  mult=1; t=0; rodando=true;
-  document.getElementById('voou').style.display='none';
-  document.getElementById('espera').style.display='none';
-  document.getElementById('mult').style.display='block';
-  document.getElementById('aviao').style.display='block';
+let velas=[];
+function horaAgora(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}
+function atualizaRelogio(){document.getElementById('relogio').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})}
+function atualiza(){
+  let t=velas.length;
+  let media=t?velas.reduce((a,b)=>a+b.vela,0)/t:0;
+  let maior=t?Math.max(...velas.map(v=>v.vela)):0;
+  let rosas=velas.filter(v=>v.vela>=8).length;
+  document.getElementById('sRodadas').textContent=t;
+  document.getElementById('sMedia').textContent=media.toFixed(2)+'x';
+  document.getElementById('sMaior').textContent=maior.toFixed(2)+'x';
+  document.getElementById('sRosas').textContent=rosas;
+  let l=document.getElementById('lista');
+  if(!t){l.innerHTML='<div class="vazio">Nenhuma vela ainda</div>';return;}
+  l.innerHTML=velas.map(v=>{
+    let tag=v.vela>=8?'<span class="tag rosa">ROSA</span>':v.vela>=3?'<span class="tag roxa">ROXA</span>':'<span class="tag verde">VERDE</span>';
+    return '<div class="item"><div class="esq"><div class="horaBig">'+v.hora+'</div><div><div class="vela">'+v.vela.toFixed(2)+'x</div><div class="saiu">Saiu às '+v.hora+'</div></div></div>'+tag+'</div>';
+  }).join('');
 }
-function loop(){
-  if(rodando){
-    t+=0.016;
-    mult=1+Math.pow(t,1.35)*0.35;
-    if(mult>=alvo){
-      mult=alvo;
-      rodando=false;
-      document.getElementById('voouVal').textContent=mult.toFixed(2)+'x';
-      document.getElementById('voou').style.display='block';
-      document.getElementById('mult').style.display='none';
-      document.getElementById('aviao').style.display='none';
-      hist.unshift(mult); if(hist.length>12) hist.pop(); desenhaHist();
-      let c=5;
-      document.getElementById('espera').style.display='block';
-      let iv=setInterval(()=>{
-        c--; document.getElementById('contagem').textContent=c;
-        if(c<=0){clearInterval(iv); novaRodada();}
-      },1000);
-    }
-    document.getElementById('mult').textContent=mult.toFixed(2)+'x';
-    // Avião sobe e anda
-    let p=Math.min(mult/10,1);
-    let x=p*78, y=Math.pow(p,1.6)*68;
-    document.getElementById('aviao').style.left=(5+x)+'%';
-    document.getElementById('aviao').style.bottom=(5+y)+'%';
-    document.getElementById('aviao').style.transform='rotate('+(-8-p*20)+'deg)';
-    // Linha vermelha
-    let pts='M0,300 '; for(let i=0;i<=20;i++){let pp=i/20*p; pts+='L'+(pp*400)+','+(300-Math.pow(pp,1.6)*220)+' '} 
-    document.getElementById('trilha').setAttribute('d',pts);
-    document.getElementById('barra').style.width=(p*100)+'%';
-  }
-  requestAnimationFrame(loop);
+function salvar(){
+  let v=document.getElementById('inputVela').value;
+  if(!v){alert('Digita a vela, ex: 2.45');return;}
+  velas.unshift({vela:parseFloat(v),hora:horaAgora()});
+  document.getElementById('inputVela').value='';
+  atualiza();
 }
-desenhaHist(); novaRodada(); loop();
-setInterval(()=>{document.getElementById('relogio').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})},1000);
+function limpar(){if(confirm('Limpar tudo?')){velas=[];atualiza();}}
+function tampar(){let r=document.querySelector('.radar');r.style.display=r.style.display==='none'?'block':'none';}
+atualizaRelogio(); setInterval(atualizaRelogio,1000); atualiza();
+document.getElementById('inputVela').addEventListener('keydown',e=>{if(e.key==='Enter')salvar()});
 </script>
 </body>
 </html>
