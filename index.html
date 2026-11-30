@@ -1,35 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05040d">
-<title>O RADAR AVIATOR + PINGOL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O RADAR</title>
 <style>
-:root{--bg:#05040d;--panel:#0b0917;--purple:#a900ff;--pink:#ff087f;--blue:#168dff;--green:#00df72;--yellow:#ffb000;--muted:#b8b4cf;--line:#382052}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24103c 0,#090713 45%,#030208 100%);color:#f8f5ff;font-family:Arial,Helvetica,sans-serif;padding:10px}.wrap{max-width:1500px;margin:auto}.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 4px 14px}.logo{font-size:clamp(25px,4vw,43px);font-weight:900;font-style:italic;color:#ff174f;text-shadow:0 0 14px #ff087f77}.logo span{display:block;color:#fff;font-size:.48em;letter-spacing:2px;font-style:normal}.live{margin-left:auto;border:1px solid var(--green);border-radius:30px;padding:10px 18px;color:var(--green);font-weight:bold;box-shadow:0 0 12px #00df7244}.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px}.summary{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#100b20;border:1px solid #6420a0;border-radius:14px;padding:9px 12px;font-size:12px;color:var(--muted)}.pill b{display:block;color:#fff;font-size:17px;margin-top:3px}.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(440px,1.5fr);gap:12px;align-items:start}.column{min-width:0}.panel{margin:0 0 12px;border:1px solid #7c20bd;border-radius:17px;background:linear-gradient(145deg,#100d20f5,#06050df5);box-shadow:0 0 14px #8b00ff30,inset 0 0 14px #39106422;overflow:hidden}.heading{display:flex;align-items:center;gap:9px;padding:12px 14px;font-weight:900;font-size:16px;border-bottom:1px solid #512079}.ico{font-size:19px;color:#d34aff}.gameFrame{display:block;width:100%;height:510px;border:0;background:#080713}.fallback{padding:12px;color:var(--muted);font-size:12px;line-height:1.5;text-align:center}.open{display:inline-block;margin:8px auto;padding:10px 15px;border:1px solid var(--pink);border-radius:12px;background:#260018;color:white;text-decoration:none;font-weight:bold}.manual{padding:12px}.manual label{display:block;color:#d7d2e8;font-size:12px;margin-bottom:6px}.entryform{display:flex;gap:8px}.entryform input{min-width:0;flex:1;background:#070512;border:1px solid #5a248f;border-radius:10px;color:white;padding:12px;font-size:16px}.entryform button{border:0;border-radius:10px;background:linear-gradient(120deg,#00a94f,#00e879);color:#001b0c;font-weight:900;padding:0 17px}.hint{color:#aaa4c2;font-size:11px;line-height:1.4;padding:0 12px 12px}.chart{height:145px;background:repeating-linear-gradient(0deg,transparent 0 35px,#18213a 36px 37px),#050713;padding:8px}.chart canvas{width:100%;height:100%;display:block}.filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px}.filters button{border:1px solid #4b286d;border-radius:20px;padding:7px 11px;background:#0a0815;color:#e9ddff;font-size:11px}.filters button.active{background:#8700dc;border-color:#d34aff;color:#fff}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:0 10px 12px}.result{min-width:0;text-align:center;border-radius:9px;padding:12px 3px;font-size:clamp(11px,1.2vw,15px);font-weight:900;color:white;background:#df0786;box-shadow:0 0 7px #ff087f33}.result.low{background:#bd0872}.result.mid{background:#00b94f}.result.high{background:#dc8d00}.result.very{background:#d82727}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px}.stat{border:1px solid #57208a;border-radius:12px;background:#0b0818;text-align:center;padding:12px 5px;min-width:0}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:clamp(18px,3vw,26px);margin-top:5px}.pink{color:#ff4aa6}.green{color:#00ed80}.purple{color:#bd64ff}.yellow{color:#ffc04a}.bands{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px}.band{background:#0b0818;border:1px solid #512079;border-radius:10px;padding:9px 5px;text-align:center;min-width:0}.band b{display:block;font-size:12px}.band strong{display:block;margin-top:7px;font-size:17px}.band small{font-size:10px;color:var(--muted)}.history{max-height:290px;overflow:auto;padding:3px 12px 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #292039;font-size:13px}.row:last-child{border:0}.value{font-weight:900;border-radius:20px;padding:5px 10px;background:#31001d;color:#ff55ac;border:1px solid #a90065}.value.green{background:#002b17;border-color:#00a953;color:#00ed80}.tools{display:flex;gap:7px;flex-wrap:wrap;padding:10px}.tools button{flex:1;min-width:105px;padding:9px;border:1px solid #5a248f;border-radius:10px;background:#10091d;color:#e9ddff;font-size:11px;font-weight:bold}.tools .danger{border-color:#a52a62;color:#ff9ac7}.foot{text-align:center;color:#8d87a6;font-size:10px;padding:8px}.notice{color:#ffcf77;font-size:11px;padding:0 12px 12px;line-height:1.4}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.gameFrame{height:430px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.live{margin-left:0}}
-@media(max-width:480px){body{padding:7px}.top{gap:8px}.summary{width:100%}.pill{flex:1}.gameFrame{height:390px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bands{grid-template-columns:repeat(3,1fr)}.stats{gap:5px}.stat{padding:10px 3px}.heading{font-size:14px}.entryform button{padding:0 12px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="logo">✈ AVIATOR<span>O RADAR • PINGOL</span></div><div class="live"><i></i>PAINEL DE ACOMPANHAMENTO</div><div class="summary"><div class="pill">Rodadas registradas<b id="total">0</b></div><div class="pill">Última rodada<b id="lastTop">—</b></div></div></header>
-<div class="layout">
-<div class="column">
-<section class="panel"><div class="heading"><span class="ico">✈</span> JOGO PINGOL</div><iframe class="gameFrame" src="https://pingol.io/game/launch/6819212?mode=semiFullScreen&amp;gameType=SLOT" title="Pingol Aviator" loading="lazy" allow="fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="fallback">Se a Pingol não permitir abrir dentro desta página, use o botão para abrir o jogo separadamente.<br><a class="open" href="https://pingol.io/game/launch/6819212?mode=semiFullScreen&amp;gameType=SLOT" target="_blank" rel="noopener">ABRIR PINGOL</a></div></section>
-<section class="panel"><div class="heading"><span class="ico">＋</span> REGISTRAR RESULTADO</div><form class="manual" id="addForm"><label for="multiplier">Multiplicador que apareceu no jogo</label><div class="entryform"><input id="multiplier" type="number" min="1" step="0.01" inputmode="decimal" placeholder="Ex.: 2.35" required><button type="submit">REGISTRAR</button></div></form><div class="hint">O resultado e o horário são salvos neste navegador. Este painel não lê automaticamente a tela da Pingol; informe o multiplicador após cada rodada.</div></section>
-<section class="panel"><div class="heading"><span class="ico">▥</span> ESTATÍSTICAS</div><div class="stats"><div class="stat"><small>Maior multiplicador</small><strong class="pink" id="max">—</strong></div><div class="stat"><small>Última rodada</small><strong class="green" id="last">—</strong></div><div class="stat"><small>Média geral</small><strong class="purple" id="avg">—</strong></div></div><div class="chart"><canvas id="chart"></canvas></div></section>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0e0014;color:#fff;padding:12px}
+.card{background:#1a0030;border:1px solid #ff00aa55;border-radius:14px;padding:14px;margin-bottom:12px}
+input{width:100%;padding:16px;border:none;border-radius:12px;font-size:24px;text-align:center;font-weight:900;outline:none}
+.btnSalvar{background:#00c853;border:none;color:#fff;width:100%;padding:16px;border-radius:12px;font-weight:900;font-size:20px;margin-top:10px}
+.item{background:#12002a;padding:12px;border-radius:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.item b{font-size:20px}
+.item small{display:block;color:#aaa;font-size:12px}
+.tag{background:#00c853;padding:7px 12px;border-radius:20px;font-weight:900}
+.btnLimpar{background:#ff2d2d;border:none;color:#fff;width:100%;padding:12px;border-radius:12px;font-weight:900;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>✈️ O RADAR</h2>
+<div style="text-align:center;margin:8px 0;font-size:18px;font-weight:900" id="relogio">--:--:--</div>
+<input id="vela" type="number" step="0.01" placeholder="Ex: 26.74" inputmode="decimal">
+<button class="btnSalvar" onclick="salvar()">SALVAR</button>
 </div>
-<div class="column">
-<section class="panel"><div class="heading"><span class="ico">◎</span> RADAR DE RESULTADOS</div><div class="filters" id="filters"><button class="active" data-filter="all">Tudo</button><button data-filter="2">2x+</button><button data-filter="5">5x+</button><button data-filter="10">10x+</button><button data-filter="50">50x+</button><button data-filter="100">100x+</button><button data-filter="500">500x+</button></div><div class="heading"><span class="ico">▦</span> HISTÓRICO DAS RODADAS <span id="count" style="margin-left:auto;color:#bd64ff"></span></div><div id="results" class="grid"><div class="empty">Registre uma rodada para começar.</div></div><div class="tools"><button id="exportBtn" type="button">EXPORTAR BACKUP</button><button id="importBtn" type="button">IMPORTAR BACKUP</button><button id="clearBtn" class="danger" type="button">APAGAR HISTÓRICO</button><input id="importFile" type="file" accept="application/json" hidden></div></section>
-<section class="panel"><div class="heading"><span class="ico">▮</span> VELAS POR FAIXA</div><div class="bands"><div class="band"><b style="color:#00ed80">● 1x+</b><strong id="b1">0%</strong><small id="n1">0 rodadas</small></div><div class="band"><b style="color:#bd64ff">● 10x+</b><strong id="b10">0%</strong><small id="n10">0 rodadas</small></div><div class="band"><b style="color:#ffb000">● 50x+</b><strong id="b50">0%</strong><small id="n50">0 rodadas</small></div><div class="band"><b style="color:#168dff">● 100x+</b><strong id="b100">0%</strong><small id="n100">0 rodadas</small></div><div class="band"><b style="color:#ff087f">● 500x+</b><strong id="b500">0%</strong><small id="n500">0 rodadas</small></div></div><div class="notice">As faixas mostram a frequência dos resultados já registrados; não são previsão das próximas rodadas.</div></section>
-<section class="panel"><div class="heading"><span class="ico">◷</span> LISTA COMPLETA</div><div class="history" id="history"><div class="empty">Nenhuma rodada registrada.</div></div></section>
-</div></div><div class="foot">O RADAR AVIATOR + PINGOL • Histórico salvo neste navegador</div></main>
+<div class="card">
+<h2>HISTORICO - <span id="qtd">0</span></h2>
+<div id="lista">Nenhuma vela ainda</div>
+<button class="btnLimpar" onclick="limpar()">APAGAR</button>
+</div>
 <script>
-// Mantém a chave usada pelo painel anterior para tentar preservar o histórico local.
-const STORAGE_KEY='radar_aviator_historico';let rounds=[];let activeFilter='all';
-try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(saved))rounds=saved.map(r=>({value:Number(r.value??r.multiplier),date:r.date??r.time})).filter(r=>Number.isFinite(r.value)&&r.date)}catch(e){}
-const $=id=>document.getElementById(id);const fmt=v=>Number(v).toFixed(2)+'x';function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(rounds))}
-function render(){const sorted=[...rounds].sort((a,b)=>new Date(b.date)-new Date(a.date));const vals=sorted.map(r=>r.value);$('total').textContent=sorted.length;$('count').textContent=sorted.length+' resultados';$('lastTop').textContent=sorted.length?fmt(sorted[0].value):'—';$('last').textContent=sorted.length?fmt(sorted[0].value):'—';$('max').textContent=sorted.length?fmt(Math.max(...vals)):'—';$('avg').textContent=sorted.length?fmt(vals.reduce((a,b)=>a+b,0)/vals.length):'—';const filtered=sorted.filter(r=>activeFilter==='all'||r.value>=Number(activeFilter));$('results').innerHTML=filtered.length?filtered.slice(0,72).map(r=>`<div class="result ${r.value>=100?'very':r.value>=50?'high':r.value>=10?'mid':r.value<2?'low':''}">${fmt(r.value)}</div>`).join(''):'<div class="empty">Nenhum resultado nesta faixa.</div>';$('history').innerHTML=sorted.length?sorted.slice(0,150).map(r=>`<div class="row"><span>${new Date(r.date).toLocaleString('pt-BR')}</span><span class="value ${r.value>=10?'green':''}">${fmt(r.value)}</span></div>`).join(''):'<div class="empty">Nenhuma rodada registrada.</div>';
-const n=sorted.length;[[1,'b1','n1'],[10,'b10','n10'],[50,'b50','n50'],[100,'b100','n100'],[500,'b500','n500']].forEach(([threshold,pct,count])=>{const c=vals.filter(v=>v>=threshold).length;$(pct).textContent=(n?c/n*100:0).toFixed(1)+'%';$(count).textContent=c+' rodadas'});draw(sorted.slice(0,45).reverse())}
-function draw(data){const c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=Math.max(1,w*dpr);c.height=Math.max(1,h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);if(!data.length){ctx.fillStyle='#aaa4c2';ctx.font='12px Arial';ctx.fillText('Os resultados registrados aparecerão aqui',10,h/2);return}const max=Math.max(3,...data.map(r=>r.value)),step=w/data.length;data.forEach((r,i)=>{const x=i*step+step/2,body=Math.max(5,(Math.min(r.value,max)/max)*(h-20)),color=r.value>=10?'#00df72':r.value>=2?'#a900ff':'#ff087f';ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,h-5);ctx.lineTo(x,h-body-5);ctx.stroke();ctx.fillStyle=color;ctx.fillRect(x-Math.max(2,step*.22),h-body*.72-5,Math.max(4,step*.44),Math.max(5,body*.4))})}
-$('addForm').addEventListener('submit',e=>{e.preventDefault();const value=Number($('multiplier').value);if(!Number.isFinite(value)||value<1)return;rounds.push({value,date:new Date().toISOString()});save();$('multiplier').value='';render();$('multiplier').focus()});
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(rounds,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-o-radar-aviator.json';a.click();URL.revokeObjectURL(a.href)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d))throw Error();const imported=d.map(r=>({value:Number(r.value??r.multiplier),date:r.date??r.time})).filter(r=>Number.isFinite(r.value)&&r.date);rounds=[...rounds,...imported];save();render();alert('Backup importado!')}catch(err){alert('Não foi possível importar esse arquivo.')}e.target.value=''};$('clearBtn').onclick=()=>{if(confirm('Tem certeza que deseja apagar todo o histórico salvo neste navegador?')){rounds=[];save();render()}};window.addEventListener('resize',()=>draw([...rounds].sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(-45)));render();
-</script></body></html>
+let velas=JSON.parse(localStorage.getItem('radar1200')||'[]');
+function rel(){document.getElementById('relogio').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour12:false})}
+function atualiza(){
+ localStorage.setItem('radar1200',JSON.stringify(velas));
+ document.getElementById('qtd').textContent=velas.length;
+ document.getElementById('lista').innerHTML=velas.length?velas.map(v=>'<div class="item"><div><b>'+v.v.toFixed(2)+'x</b><small>'+v.data+' - '+v.hora+'</small></div><span class="tag">'+v.v.toFixed(2)+'x</span></div>').join(''):'Nenhuma vela ainda';
+}
+function salvar(){
+ let v=document.getElementById('vela').value;
+ if(!v) return alert('Digita a vela');
+ let agora=new Date();
+ let hora=agora.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour12:false});
+ let data=agora.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
+ velas.unshift({v:parseFloat(v),hora:hora,data:data});
+ document.getElementById('vela').value='';
+ atualiza();
+}
+function limpar(){if(confirm('Apagar?')){velas=[];atualiza();}}
+rel();setInterval(rel,1000);atualiza();
+document.getElementById('vela').addEventListener('keydown',e=>{if(e.key==='Enter')salvar()});
+</script>
+</body>
+</html>
